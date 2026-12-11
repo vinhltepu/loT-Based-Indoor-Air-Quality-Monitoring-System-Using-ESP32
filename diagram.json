@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "author": "DoAn_IoT_AirQuality_EPU",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "gas1",
+      "top": 30,
+      "left": -220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -155,
+      "left": 260,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 15,
+      "left": 250,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 200,
+      "left": 150,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 175,
+      "left": 240,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 165,
+      "left": 330,
+      "attrs": {
+        "volume": "0.1"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:D34",
+      "gas1:AO",
+      "orange",
+      [
+        "h-40",
+        "v0"
+      ]
+    ],
+    [
+      "esp:GND.2",
+      "gas1:GND",
+      "black",
+      [
+        "h-60",
+        "v0"
+      ]
+    ],
+    [
+      "esp:VIN",
+      "gas1:VCC",
+      "red",
+      [
+        "h-80",
+        "v0"
+      ]
+    ],
+    [
+      "esp:D22",
+      "oled1:SCL",
+      "purple",
+      [
+        "h40",
+        "v-35",
+        "h0"
+      ]
+    ],
+    [
+      "esp:D21",
+      "oled1:SDA",
+      "blue",
+      [
+        "h55",
+        "v-75",
+        "h0"
+      ]
+    ],
+    [
+      "esp:3V3",
+      "oled1:VCC",
+      "red",
+      [
+        "h95",
+        "v-185",
+        "h0"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "oled1:GND",
+      "black",
+      [
+        "h115",
+        "v-165",
+        "h0"
+      ]
+    ],
+    [
+      "esp:D15",
+      "dht1:SDA",
+      "green",
+      [
+        "h75",
+        "v-190",
+        "h0"
+      ]
+    ],
+    [
+      "dht1:VCC",
+      "oled1:VCC",
+      "red",
+      [
+        "v30",
+        "h0"
+      ]
+    ],
+    [
+      "dht1:GND",
+      "oled1:GND",
+      "black",
+      [
+        "v20",
+        "h0"
+      ]
+    ],
+    [
+      "esp:D2",
+      "r1:1",
+      "yellow",
+      [
+        "h30",
+        "v0"
+      ]
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "yellow",
+      [
+        "h15",
+        "v0"
+      ]
+    ],
+    [
+      "esp:GND.1",
+      "led1:C",
+      "black",
+      [
+        "h15",
+        "v90",
+        "h0"
+      ]
+    ],
+    [
+      "led1:C",
+      "bz1:1",
+      "black",
+      [
+        "v20",
+        "h0"
+      ]
+    ],
+    [
+      "esp:D4",
+      "bz1:2",
+      "cyan",
+      [
+        "h45",
+        "v145",
+        "h0"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
